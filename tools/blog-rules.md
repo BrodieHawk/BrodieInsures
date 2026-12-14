@@ -11,7 +11,11 @@ insurance license #4523741, so getting facts right comes before publishing on ti
 - Leads should call him or request a quote. Never offer chat, texting bots or instant online binding.
 
 ## Topic rotation
-Check tools/posts.json first. Rotate through these four topics, and pick the one used least
+Check tools/seo-targets.json first: the weekly SEO agent lists searches the site can win there.
+If an open target fits this run's rotation topic and there's something accurate and useful to
+say about it, write the post around that search phrase (naturally, in the title, first paragraph
+and one heading), then set that target's "status" to "used" and include tools/seo-targets.json
+in the commit. Then check tools/posts.json. Rotate through these four topics, and pick the one used least
 recently among the last four posts:
 1. **California market news**: carriers entering, leaving or expanding; FAIR Plan changes;
    rate approvals; California Department of Insurance rules and laws.
