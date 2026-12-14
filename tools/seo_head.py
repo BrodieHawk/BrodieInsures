@@ -16,7 +16,7 @@ DEFAULT_IMAGE = "assets/homeowners-house.jpg"
 CITIES = ["Granite Bay", "Roseville", "Rocklin", "Folsom", "El Dorado Hills"]
 
 AGENCY_ID = SITE + "/#agency"
-PERSON_ID = SITE + "/about.html#brodie"
+PERSON_ID = SITE + "/about#brodie"
 
 AGENCY = {
     "@context": "https://schema.org",
@@ -46,7 +46,7 @@ PERSON = {
     "@id": PERSON_ID,
     "name": "Brodie Williams",
     "jobTitle": "Insurance Agent",
-    "url": SITE + "/about.html",
+    "url": SITE + "/about",
     "image": SITE + "/assets/brodie-portrait-900.jpg",
     "telephone": "+1-916-577-3401",
     "worksFor": {"@id": AGENCY_ID},
@@ -139,8 +139,14 @@ def post_info(name, html):
     }
 
 
+def page_url(name):
+    """Cloudflare serves pages without .html (about.html redirects to /about),
+    so canonicals, the sitemap and structured data use the final address."""
+    return SITE + "/" if name == "index.html" else f"{SITE}/{name[:-5]}"
+
+
 def build_block(name, html):
-    url = SITE + "/" if name == "index.html" else f"{SITE}/{name}"
+    url = page_url(name)
     graphs = []
     if is_post(html):
         info = post_info(name, html)
@@ -153,7 +159,7 @@ def build_block(name, html):
             "image": f"{SITE}/{image}",
             "datePublished": info["published"],
             "dateModified": max(info["published"], git_date(name)),
-            "author": {"@type": "Person", "@id": PERSON_ID, "name": "Brodie Williams", "url": SITE + "/about.html"},
+            "author": {"@type": "Person", "@id": PERSON_ID, "name": "Brodie Williams", "url": SITE + "/about"},
             "publisher": {"@id": AGENCY_ID},
             "mainEntityOfPage": url,
         })
@@ -212,7 +218,7 @@ def write_sitemap():
     order = ["index.html"] + [p for p in pages if p != "index.html"]
     rows = []
     for name in order:
-        loc = SITE + "/" if name == "index.html" else f"{SITE}/{name}"
+        loc = page_url(name)
         rows.append(f"    <url><loc>{loc}</loc><lastmod>{git_date(name)}</lastmod></url>")
     (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n'
                                       '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'

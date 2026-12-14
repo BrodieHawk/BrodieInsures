@@ -81,5 +81,5 @@ Every post, whatever the topic, must tie back to homeowners or drivers in the fi
 7. Check the Cloudflare build on the pushed commit:
    `gh api repos/BrodieHawk/BrodieInsures/commits/<sha>/check-runs`.
    If it fails, revert the commit (`git revert`), push, and report the failure.
-8. Tell Brodie what was published: title, link (https://brodieinsures.com/<slug>.html),
+8. Tell Brodie what was published: title, link (https://brodieinsures.com/<slug>, without .html; Cloudflare serves clean addresses),
    and one line on why it matters. If you skipped publishing, say why.
