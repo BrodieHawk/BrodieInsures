@@ -1,6 +1,5 @@
 async function loadApprovedReviews() {
     const list = document.querySelector('#approved-reviews');
-    const status = document.querySelector('#reviews-status');
     try {
         let reviews;
         let includeStatic = false;
@@ -28,12 +27,15 @@ async function loadApprovedReviews() {
             card.append(name, rating, quote);
             cards.append(card);
         }
+        // Keep the reviews already on the page if the database returns none.
+        if (!reviews.length) return;
         if (includeStatic) list.prepend(cards);
         else list.replaceChildren(cards);
+    } catch (error) {
+        // The reviews written into the page stay visible if the database can't be reached.
+        console.warn('Reviews database unavailable; showing saved reviews.', error);
+    } finally {
         list.hidden = false;
-    } catch {
-        status.hidden = false;
-        status.textContent = 'Recently published reviews are temporarily unavailable.';
     }
 }
 
