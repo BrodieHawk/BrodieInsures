@@ -2193,3 +2193,44 @@ a:focus-visible, button:focus-visible {
     color: var(--muted);
     font-size: 0.82rem;
 }
+
+/* Header call link */
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.nav-call {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--accent);
+    white-space: nowrap;
+}
+
+.nav-call:hover {
+    text-decoration: underline;
+}
+
+.nav-call:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+.nav-call-short {
+    display: none;
+}
+
+@media (max-width: 600px) {
+    .nav-actions {
+        gap: 12px;
+    }
+
+    .nav-call-long {
+        display: none;
+    }
+
+    .nav-call-short {
+        display: inline;
+    }
+}
