@@ -17,15 +17,25 @@
     <!-- End Google Tag Manager -->
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>California Insurance Quotes | BrodieInsures</title>
-    <meta name="description" content="Compare California home, auto, renters, umbrella, and business insurance with Brodie Williams, an agent with Placer West Insurance Services. Request a free quote.">
+    <title>Home & Auto Insurance in Granite Bay, Roseville, Folsom | BrodieInsures</title>
+    <meta name="description" content="Local insurance agent Brodie Williams compares home and auto insurance for Granite Bay, Roseville, Rocklin, Folsom and El Dorado Hills, including FAIR Plan and non-renewal options. Call (916) 577-3401.">
     <link rel="icon" href="assets/brodie-favicon.png" type="image/png" sizes="96x96">
+    <link rel="canonical" href="https://brodieinsures.com/">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;700&family=Young+Serif&display=swap">
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="home-v2.css">
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"InsuranceAgency","name":"BrodieInsures – Brodie Williams",
+     "url":"https://brodieinsures.com/","telephone":"+1-916-577-3401","image":"https://brodieinsures.com/assets/brodie-portrait-800.jpg",
+     "areaServed":["Granite Bay, CA","Roseville, CA","Rocklin, CA","Folsom, CA","El Dorado Hills, CA"]}
+    </script>
     <script src="site.js" defer></script>
     <script src="coverage-slides.js" defer></script>
 </head>
 
-<body>
+<body class="v2">
     <!-- Google Tag Manager (noscript) -->
     <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NVGK36KB"
             height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -40,22 +50,31 @@
                             Insurance</a><a href="business.html">Business Insurance</a></div>
                 </div><a href="about.html">About Me</a><a href="resources.html" hidden>Carriers</a><a href="blog.html">Blog</a>
                 <a href="testimonials.html">Testimonials</a><a href="contact.html">Contact</a>
-            </div><a class="btn" href="quote.html">Get a Quote ↗</a>
+            </div>
+            <div class="nav-actions">
+                <a class="nav-phone" href="tel:+19165773401">(916) 577-3401</a>
+                <a class="btn" href="quote.html">Get a quote</a>
+            </div>
         </nav>
     </header>
     <main class="landing-page">
         <section class="hero" aria-labelledby="welcome-heading">
-            <div class="wrap">
+            <div class="wrap hero-grid">
                 <div class="hero-copy">
-                    <div class="eyebrow">Brodie Williams · California Insurance Agent</div>
-                    <h1 id="welcome-heading">Compare insurance <span class="blue">with a local agent.</span></h1>
-                    <p>Tell me what you need to insure. I’ll personally review your request, help you compare your
-                        options, and explain what each policy covers.</p>
+                    <h1 id="welcome-heading">Home and auto insurance for Granite&nbsp;Bay, Roseville, Rocklin, Folsom and El&nbsp;Dorado&nbsp;Hills.</h1>
+                    <p class="hero-lede">I’m Brodie Williams, a local agent with Placer West Insurance Services. I compare
+                        policies from many carriers, including options when your current insurer won’t renew.</p>
                     <div class="actions">
-                        <a class="btn" href="quote.html">Request a Free Quote</a>
-                        <a class="btn secondary" href="coverage.html">Explore Coverage</a>
+                        <a class="btn btn-call" href="tel:+19165773401">Call (916) 577-3401</a>
+                        <a class="btn secondary" href="quote.html">Request a free quote</a>
                     </div>
+                    <p class="hero-note">Prefer to read first? <a href="coverage.html">Compare coverage types</a>.</p>
                 </div>
+                <figure class="hero-photo">
+                    <img src="assets/brodie-portrait-800.jpg" alt="Brodie Williams, insurance agent"
+                        width="800" height="1199" fetchpriority="high">
+                    <figcaption>Brodie Williams<br><span>California license #4523741</span></figcaption>
+                </figure>
             </div>
         </section>
         <section class="coverage-viewer" id="carriers" aria-labelledby="carriers-title" hidden>
@@ -118,87 +137,118 @@
                 <div class="coverage-slide" id="insurance-slide"></div>
             </div>
         </section>
-        <div class="strip">
-            <div class="wrap"><span>✓ Personal Service</span><span>✓ Multiple Insurance Markets</span><span>✓ California
-                    Licensed</span></div>
-        </div>
-        <section class="section landing-intro" aria-labelledby="intro-heading">
-            <div class="wrap landing-intro-layout">
+        <section class="fair-band" aria-labelledby="fair-heading">
+            <div class="wrap fair-grid">
+                <img src="assets/homeowners-house-q.jpg" alt="Craftsman home under oak trees" width="1200" height="800"
+                    loading="lazy" decoding="async">
                 <div>
-                    <span class="eyebrow">Meet your insurance agent</span>
-                    <h2 id="intro-heading">I’m Brodie Williams.</h2>
-                    <p>I’m an insurance agent with Placer West Insurance Services, based in Granite Bay.
-                        I work with families and business owners across California.
-                        My goal is to make insurance straightforward and give you time to ask questions about
-                        the coverage you’re considering.</p>
-                    <p>Whether you’re buying your first home, adding a driver, or renewing a business policy,
-                        I’ll start by asking what you want to protect. Then we’ll look at the limits, deductibles,
-                        and exclusions together so you know what to expect from your policy.</p>
+                    <h2 id="fair-heading">Got a non-renewal notice, or stuck on the FAIR&nbsp;Plan?</h2>
+                    <p>Foothill homes with oaks, slopes and open space are getting dropped by carriers. Send me your
+                        notice or current declarations page. I’ll check which carriers will still write your address
+                        and how a FAIR Plan policy with a Difference in Conditions policy compares.</p>
                     <div class="actions">
-                        <a class="btn secondary" href="about.html">More About Me</a>
-                        <a class="btn secondary" href="contact.html">Contact Me</a>
+                        <a class="btn btn-call" href="tel:+19165773401">Call about my home</a>
+                        <a class="btn ghost" href="california-home-insurance-fair-plan-alternatives.html">Read the FAIR Plan guide</a>
                     </div>
                 </div>
-                <img class="hero-portrait" src="assets/brodie-professional-portrait.png"
-                    alt="Professional headshot of Brodie Williams"
-                    width="1025" height="1535" loading="lazy" decoding="async">
             </div>
         </section>
-        <section class="section landing-coverage" aria-labelledby="coverage-heading">
-            <div class="wrap"><span class="eyebrow">Coverage built around you</span>
-                <h2 id="coverage-heading">Protect what matters most.</h2>
-                <div class="cards"><a class="card" href="home.html"><svg viewBox="0 0 24 24" aria-hidden="true">
-                            <path d="M3 11L12 3l9 8v10H3z M9 21v-8h6v8" />
-                        </svg>
+        <section class="section v2-coverage" aria-labelledby="coverage-heading">
+            <div class="wrap">
+                <h2 id="coverage-heading">What I can quote</h2>
+                <div class="coverage-layout">
+                    <a class="coverage-feature" href="home.html">
                         <h3>Homeowners</h3>
-                        <p>Protect your home, belongings and financial future.</p><span class="blue">Explore coverage
-                            →</span>
-                    </a><a class="card" href="auto.html"><svg viewBox="0 0 24 24" aria-hidden="true">
-                            <path d="M3 16V11l3-6h12l3 6v5z M5 16v4M19 16v4M3 11h18M6 14h2M16 14h2" />
-                        </svg>
-                        <h3>Auto</h3>
-                        <p>Personalized protection for you and your vehicles.</p><span class="blue">Explore coverage
-                            →</span>
-                    </a><a class="card" href="rental.html"><svg viewBox="0 0 24 24" aria-hidden="true">
-                            <path d="M3 22V3h12v19M15 10h6v12M7 7h4M7 12h4M7 17h4" />
-                        </svg>
-                        <h3>Rental</h3>
-                        <p>Protect your belongings when you rent a house, condo, or apartment.</p><span class="blue">Explore coverage
-                            →</span>
-                    </a><a class="card" href="umbrella.html"><svg viewBox="0 0 24 24" aria-hidden="true">
-                            <path d="M2 12a10 10 0 0 1 20 0zM12 12v8c0 4 5 4 5 0" />
-                        </svg>
-                        <h3>Umbrella</h3>
-                        <p>An additional layer of protection for your assets.</p><span class="blue">Explore coverage
-                            →</span>
-                    </a><a class="card" href="business.html"><svg viewBox="0 0 24 24" aria-hidden="true">
-                            <path d="M3 7h18v14H3z M8 7V3h8v4M3 12h18M10 11v3h4v-3" />
-                        </svg>
-                        <h3>Business</h3>
-                        <p>Protect the business you have worked hard to build.</p><span class="blue">Explore coverage
-                            →</span>
-                    </a></div>
+                        <p>Houses, condos and high-value homes, including wildfire-area properties and homes you’re
+                            about to close on.</p>
+                        <span class="link-text">Homeowners coverage</span>
+                    </a>
+                    <a class="coverage-feature" href="auto.html">
+                        <h3>Auto, bundled with your home</h3>
+                        <p>Many carriers discount home and auto together. I’ll quote both ways so you can see the
+                            difference.</p>
+                        <span class="link-text">Auto coverage</span>
+                    </a>
+                    <ul class="coverage-more" role="list">
+                        <li><a href="rental.html"><strong>Renters</strong> Your belongings and liability when you rent</a></li>
+                        <li><a href="umbrella.html"><strong>Umbrella</strong> Extra liability above home and auto</a></li>
+                        <li><a href="business.html"><strong>Business</strong> Liability, property and commercial auto</a></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+        <section class="section v2-steps" aria-labelledby="steps-heading">
+            <div class="wrap">
+                <h2 id="steps-heading">How a quote works</h2>
+                <ol class="steps">
+                    <li><h3>Tell me what you’re insuring</h3>
+                        <p>Call me or fill out the <a href="quote.html">quote form</a>. Your address and the date you
+                            need coverage are enough to start.</p></li>
+                    <li><h3>I shop the carriers</h3>
+                        <p>I check which carriers will write your home and car, then line up the options side by side.</p></li>
+                    <li><h3>We go over it on the phone</h3>
+                        <p>I walk you through limits, deductibles and exclusions, so you choose knowing what’s covered.</p></li>
+                </ol>
+            </div>
+        </section>
+        <section class="section v2-review" aria-labelledby="review-heading">
+            <div class="wrap review-grid">
+                <h2 id="review-heading" class="visually-hidden">What clients say</h2>
+                <blockquote>
+                    <p>He helped me find a much better rate on my auto insurance and ended up saving me $150 a month
+                        compared to what I was paying before.</p>
+                    <footer>Ryan C., Roseville</footer>
+                </blockquote>
+                <a class="link-text" href="testimonials.html">Read more reviews</a>
+            </div>
+        </section>
+        <section class="section v2-carriers" aria-labelledby="v2-carriers-heading">
+            <div class="wrap">
+                <h2 id="v2-carriers-heading">Carriers and markets I work with</h2>
+                <ul class="logo-row" role="list">
+                    <li><img src="assets/carriers/mercury.svg" alt="Mercury" loading="lazy"></li>
+                    <li><img src="assets/carriers/travelers.svg" alt="Travelers" loading="lazy"></li>
+                    <li><img src="assets/carriers/progressive.png" alt="Progressive" loading="lazy"></li>
+                    <li><img src="assets/carriers/hartford.png" alt="The Hartford" loading="lazy"></li>
+                    <li><img src="assets/carriers/foremost.png" alt="Foremost" loading="lazy"></li>
+                    <li><img src="assets/carriers/stillwater.png" alt="Stillwater" loading="lazy"></li>
+                    <li><img src="assets/carriers/aegis.png" alt="Aegis" loading="lazy"></li>
+                    <li><img src="assets/carriers/bamboo.png" alt="Bamboo" loading="lazy"></li>
+                    <li><img src="assets/carriers/delos.svg" alt="Delos" loading="lazy"></li>
+                    <li><img src="assets/carriers/orion180.png" alt="Orion180" loading="lazy"></li>
+                    <li><img src="assets/carriers/fair-plan.png" alt="California FAIR Plan" loading="lazy"></li>
+                    <li><img src="assets/carriers/arrowhead.png" alt="Arrowhead" loading="lazy"></li>
+                </ul>
             </div>
         </section>
         <section class="section landing-guides" aria-labelledby="landing-guides-heading">
             <div class="wrap">
                 <div class="blog-guide-heading">
-                    <h2 id="landing-guides-heading">California Insurance Guides</h2>
-                    <a class="blog-read" href="blog.html">Browse The Blog <span aria-hidden="true">↗</span></a>
+                    <h2 id="landing-guides-heading">California insurance guides</h2>
+                    <a class="blog-read" href="blog.html">Browse the blog</a>
                 </div>
                 <div class="blog-guide-grid">
-                    <a class="blog-guide-link" href="why-california-auto-insurance-is-expensive.html">
-                        <img src="assets/france-auto-overlook.jpg" alt="Cars parked at a coastal overlook" loading="lazy">
-                        <span>Why did my auto premium go up? <span aria-hidden="true">↗</span></span>
+                    <a class="blog-guide-link" href="california-home-insurance-before-closing.html">
+                        <img src="assets/blog-homebuyer.jpg" alt="House in a residential neighborhood" loading="lazy">
+                        <span>What insurance do I need before closing?</span>
                     </a>
                     <a class="blog-guide-link" href="california-home-insurance-fair-plan-alternatives.html">
                         <img src="assets/blog-home-coverage.jpg" alt="Single-family home with a front yard" loading="lazy">
-                        <span>Can I get coverage outside the FAIR Plan? <span aria-hidden="true">↗</span></span>
+                        <span>Can I get coverage outside the FAIR Plan?</span>
                     </a>
-                    <a class="blog-guide-link" href="california-home-insurance-before-closing.html">
-                        <img src="assets/blog-homebuyer.jpg" alt="House in a Los Angeles neighborhood" loading="lazy">
-                        <span>What insurance do I need before closing? <span aria-hidden="true">↗</span></span>
+                    <a class="blog-guide-link" href="why-california-auto-insurance-is-expensive.html">
+                        <img src="assets/france-auto-overlook.jpg" alt="Cars parked at a coastal overlook" loading="lazy">
+                        <span>Why did my auto premium go up?</span>
                     </a>
+                </div>
+            </div>
+        </section>
+        <section class="v2-closing" aria-labelledby="closing-heading">
+            <div class="wrap closing-grid">
+                <h2 id="closing-heading">Closing on a home, or renewal coming up? Call me.</h2>
+                <div class="actions">
+                    <a class="btn btn-call" href="tel:+19165773401">Call (916) 577-3401</a>
+                    <a class="btn ghost" href="quote.html">Request a free quote</a>
                 </div>
             </div>
         </section>
@@ -210,9 +260,11 @@
                     <strong>© 2026 BrodieInsures</strong>
                     <span>Insurance agent with Placer West Insurance Services</span>
                     <span>California Insurance License #4523741</span>
+                    <span>Serving Granite Bay, Roseville, Rocklin, Folsom and El Dorado Hills</span>
                 </div>
                 <div class="site-footer-meta">
                     <div class="site-footer-links">
+                        <a href="tel:+19165773401">(916) 577-3401</a>
                         <a href="contact.html">Contact</a>
                         <a href="privacy.html">Privacy Policy</a>
                         <a href="admin.html">Admin Login</a>
@@ -224,6 +276,10 @@
                 A quote request does not bind coverage.</small>
         </div>
     </footer>
+    <div class="call-bar">
+        <a href="tel:+19165773401">Call Brodie</a>
+        <a href="quote.html">Get a quote</a>
+    </div>
     <!-- Guide content for previews opened directly from disk. -->
     <template id="guide-preview-home">
         <article class="coverage-article guide-article">
@@ -448,3 +504,4 @@
 </body>
 
 </html>
+
