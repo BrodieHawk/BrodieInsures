@@ -222,7 +222,7 @@ p {
 }
 
 .section {
-    padding: 55px 0;
+    padding-block: 55px;
 }
 
 .cards {
@@ -482,7 +482,7 @@ a:focus-visible, button:focus-visible {
     }
 
     .section {
-        padding: 36px 0;
+        padding-block: 36px;
     }
 
     .links {
