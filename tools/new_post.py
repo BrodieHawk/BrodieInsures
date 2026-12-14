@@ -209,7 +209,8 @@ def main(src):
         "card_summary": data["card_summary"],
     }
     posts = [entry] + log
-    fills["RELATED"] = indent(related_cards(posts, slug), 20)
+    shown = [p for p in posts if not p.get("unpublished")]  # see tools/manage_post.py
+    fills["RELATED"] = indent(related_cards(shown, slug), 20)
     for k, v in fills.items():
         page = page.replace("{{" + k + "}}", v)
     if "{{" in page:
@@ -220,7 +221,7 @@ def main(src):
     try:
         out.write_text(page)
         update_blog_index(entry)
-        update_home_guides(posts)
+        update_home_guides(shown)
         LOG.write_text(json.dumps(posts, indent=2, ensure_ascii=False) + "\n")
         seo_head.apply(f"{slug}.html")
         seo_head.apply("blog.html")

@@ -14,7 +14,10 @@
     <script src="reviews-config.js" defer></script>
     <script src="reviews-api.js" defer></script>
     <script src="admin-analytics.js" defer></script>
+    <script src="admin-stats.js" defer></script>
+    <script src="admin-blog.js" defer></script>
     <script src="reviews-admin.js" defer></script>
+    <script src="admin-leads.js" defer></script>
 </head>
 <body class="admin-page">
     <header>
@@ -53,16 +56,34 @@
                             <div><dt>Quotes in progress</dt><dd data-admin-metric="in-progress">—</dd></div>
                             <div><dt>Quotes won</dt><dd data-admin-metric="won">—</dd></div>
                             <div><dt>Total quotes</dt><dd data-admin-metric="total-quotes">—</dd></div>
+                            <div><dt>Follow-ups due</dt><dd data-admin-metric="due">—</dd></div>
+                            <div><dt>Hot leads</dt><dd data-admin-metric="hot">—</dd></div>
                         </dl>
                         <p id="admin-metrics-status" role="status" hidden></p>
                         <div class="admin-analytics admin-jumps" aria-label="Jump to dashboard section">
-                            <a href="#traffic">Website traffic</a>
                             <a href="#quotes">Quote requests</a>
+                            <a href="#stats">Sales stats</a>
+                            <a href="#traffic">Website traffic</a>
+                            <a href="#blog">Blog posts</a>
                             <a href="#reviews">Testimonials</a>
                             <a href="https://analytics.google.com/" target="_blank" rel="noopener">Open Google Analytics</a>
                         </div>
                     </aside>
                     <div class="admin-content">
+                        <section id="stats" class="admin-work-section" aria-labelledby="stats-heading">
+                            <div class="review-admin-toolbar admin-section-heading">
+                                <h2 id="stats-heading">Sales stats</h2>
+                                <label>Date range
+                                    <select id="stats-days">
+                                        <option value="30">Last 30 days</option>
+                                        <option value="90" selected>Last 90 days</option>
+                                        <option value="365">Last 12 months</option>
+                                        <option value="0">All time</option>
+                                    </select>
+                                </label>
+                            </div>
+                            <div id="sales-stats" aria-live="polite"></div>
+                        </section>
                         <section id="traffic" class="admin-work-section" aria-labelledby="traffic-heading">
                             <div class="review-admin-toolbar admin-section-heading">
                                 <h2 id="traffic-heading">Website traffic</h2>
@@ -80,7 +101,58 @@
                             <section id="quotes" class="admin-work-section" aria-labelledby="quotes-heading">
                                 <div class="review-admin-toolbar admin-section-heading">
                                     <h2 id="quotes-heading" tabindex="-1">Quote requests</h2>
+                                    <div class="review-admin-actions">
+                                        <button class="btn" id="add-lead-toggle" type="button" aria-expanded="false" aria-controls="add-lead">Add a lead</button>
+                                        <button class="btn secondary" id="export-leads" type="button">Export to spreadsheet</button>
+                                    </div>
                                 </div>
+                                <form id="add-lead" class="admin-record admin-add-lead" hidden>
+                                    <h3>Add a lead</h3>
+                                    <p class="admin-form-note">For referrals, phone calls, and anyone who didn’t use the website form. No email notification is sent.</p>
+                                    <div class="admin-lead-fields">
+                                        <label>First name <input name="first_name" maxlength="60" required autocomplete="off"></label>
+                                        <label>Last name <input name="last_name" maxlength="60" required autocomplete="off"></label>
+                                        <label>Phone <input name="phone" type="tel" maxlength="40" autocomplete="off"></label>
+                                        <label>Email <input name="email" type="email" maxlength="254" autocomplete="off"></label>
+                                        <label>Coverage
+                                            <select name="coverage">
+                                                <option>Homeowners</option>
+                                                <option>Auto</option>
+                                                <option value="Rental">Renters</option>
+                                                <option>Umbrella</option>
+                                                <option>Business</option>
+                                            </select>
+                                        </label>
+                                        <label>Lead source
+                                            <select name="lead_source">
+                                                <option value="referral">Referral</option>
+                                                <option value="phone">Phone call</option>
+                                                <option value="walk_in">Walk-in</option>
+                                                <option value="paid_ads">Paid ads</option>
+                                                <option value="social">Social media</option>
+                                                <option value="other">Other</option>
+                                            </select>
+                                        </label>
+                                        <label>Priority
+                                            <select name="priority">
+                                                <option value="hot">Hot</option>
+                                                <option value="warm" selected>Warm</option>
+                                                <option value="cold">Cold</option>
+                                            </select>
+                                        </label>
+                                        <label>Follow-up date <input name="follow_up_on" type="date"></label>
+                                    </div>
+                                    <label data-lead-address>Property address <input name="property_address" maxlength="250" autocomplete="off"></label>
+                                    <label>Details (referred by, current carrier, renewal date…)
+                                        <textarea name="message" rows="3" maxlength="2000"></textarea>
+                                    </label>
+                                    <label>Private notes <textarea name="admin_notes" rows="2" maxlength="4000"></textarea></label>
+                                    <div class="review-admin-actions">
+                                        <button class="btn" type="submit">Save lead</button>
+                                        <button class="btn secondary" type="button" data-cancel-lead>Cancel</button>
+                                    </div>
+                                    <p class="admin-save-feedback" role="status" data-lead-feedback></p>
+                                </form>
                                 <form class="admin-queue-search" data-search-form>
                                     <label>Search quotes
                                         <input type="search" maxlength="100" data-queue-search placeholder="Name, email, phone, or address" autocomplete="off">
@@ -108,6 +180,33 @@
                                             <option value="Rental">Renters</option>
                                             <option>Umbrella</option>
                                             <option>Business</option>
+                                        </select>
+                                    </label>
+                                    <label>Priority
+                                        <select id="quote-priority-filter">
+                                            <option value="all">Any priority</option>
+                                            <option value="hot">Hot</option>
+                                            <option value="warm">Warm</option>
+                                            <option value="cold">Cold</option>
+                                        </select>
+                                    </label>
+                                    <label>Follow-up
+                                        <select id="quote-followup-filter">
+                                            <option value="all">All leads</option>
+                                            <option value="due">Due today or overdue</option>
+                                            <option value="scheduled">Any follow-up scheduled</option>
+                                        </select>
+                                    </label>
+                                    <label>Source
+                                        <select id="quote-source-filter">
+                                            <option value="all">All sources</option>
+                                            <option value="website">Website</option>
+                                            <option value="referral">Referral</option>
+                                            <option value="phone">Phone call</option>
+                                            <option value="walk_in">Walk-in</option>
+                                            <option value="paid_ads">Paid ads</option>
+                                            <option value="social">Social media</option>
+                                            <option value="other">Other</option>
                                         </select>
                                     </label>
                                     <label>Sort by date
@@ -162,6 +261,14 @@
                                 </div>
                             </section>
                         </div>
+                        <section id="blog" class="admin-work-section" aria-labelledby="blog-heading">
+                            <div class="review-admin-toolbar admin-section-heading">
+                                <h2 id="blog-heading">Blog posts</h2>
+                                <a class="btn secondary" href="blog.html" target="_blank" rel="noopener">View blog</a>
+                            </div>
+                            <p id="blog-admin-status" role="status" class="admin-save-feedback"></p>
+                            <div id="blog-admin-list" aria-live="polite"></div>
+                        </section>
                     </div>
                 </div>
             </section>

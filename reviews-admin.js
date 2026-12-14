@@ -14,11 +14,23 @@ const metricQueries = {
     new: quotesPath + '?stage=eq.new',
     'in-progress': quotesPath + '?stage=in.(contacted,quoting,quote_sent)',
     won: quotesPath + '?stage=eq.won',
-    'total-quotes': quotesPath + '?id=not.is.null'
+    'total-quotes': quotesPath + '?id=not.is.null',
+    get due() { return quotesPath + '?follow_up_on=lte.' + localToday() + '&stage=not.in.(won,closed)'; },
+    hot: quotesPath + '?priority=eq.hot&stage=not.in.(won,closed)'
 };
+// These totals need the lead-tools database update, so a failure is expected until it runs.
+const optionalMetrics = new Set(['due', 'hot']);
 const filters = document.querySelector('#review-filter');
 const quoteFilter = document.querySelector('#quote-filter');
 const quoteCoverage = document.querySelector('#quote-coverage-filter');
+const quotePriority = document.querySelector('#quote-priority-filter');
+const quoteFollowUp = document.querySelector('#quote-followup-filter');
+const quoteSource = document.querySelector('#quote-source-filter');
+const priorityLabels = { hot: 'Hot', warm: 'Warm', cold: 'Cold' };
+const sourceLabels = {
+    website: 'Website', referral: 'Referral', phone: 'Phone call', walk_in: 'Walk-in',
+    paid_ads: 'Paid ads', social: 'Social media', other: 'Other'
+};
 const pageSize = 5;
 const queues = Object.fromEntries(['reviews', 'quotes'].map(name => {
     const section = document.getElementById(name);
@@ -40,6 +52,18 @@ const queues = Object.fromEntries(['reviews', 'quotes'].map(name => {
     }];
 }));
 let quoteWorkflowAvailable = true;
+let leadToolsAvailable = true;
+
+function localToday(offsetDays = 0) {
+    const day = new Date();
+    day.setDate(day.getDate() + offsetDays);
+    return day.toLocaleDateString('en-CA');
+}
+
+function readableDate(isoDay) {
+    const [year, month, day] = isoDay.split('-').map(Number);
+    return new Date(year, month - 1, day).toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' });
+}
 let token;
 let sessionTimeout;
 
@@ -56,6 +80,12 @@ function showLogin(message) {
         panel.clearSearch.hidden = true;
     }
     analyticsDashboard.panel.replaceChildren();
+    if (typeof addLeadForm !== 'undefined') {
+        addLeadForm.reset();
+        addLeadForm.hidden = true;
+    }
+    salesStats.panel.replaceChildren();
+    blogAdmin.reset();
     metricNodes.forEach(node => { node.textContent = '—'; });
     metricsStatus.hidden = true;
     queue.hidden = true;
@@ -73,7 +103,8 @@ async function loadMetrics(activeToken) {
     results.forEach((result, index) => {
         metricNodes[index].textContent = result.status === 'fulfilled' ? result.value.toLocaleString() : '—';
     });
-    const unavailable = results.some(result => result.status === 'rejected');
+    const unavailable = results.some((result, index) => result.status === 'rejected'
+        && !optionalMetrics.has(metricNodes[index].dataset.adminMetric));
     metricsStatus.hidden = !unavailable;
     metricsStatus.textContent = unavailable ? 'Some totals are unavailable. Use Refresh to try again.' : '';
 }
@@ -104,16 +135,26 @@ async function loadQueue(panel, activeToken) {
     const coverage = quoteCoverage.value === 'all' ? '' : '&coverage=eq.' + encodeURIComponent(quoteCoverage.value);
     const quoteFields = quotesPath + '?select=id,coverage,first_name,last_name,email,phone,property_address,message,submitted_at';
     const quoteRestriction = quoteFilter.value === 'all' ? '' : '&stage=eq.' + quoteFilter.value;
+    const workflowFields = quoteFields + ',stage,admin_notes,workflow_updated_at';
+    const leadRestriction = (quotePriority.value === 'all' ? '' : '&priority=eq.' + quotePriority.value)
+        + (quoteSource.value === 'all' ? '' : '&lead_source=eq.' + quoteSource.value)
+        + (quoteFollowUp.value === 'due' ? '&follow_up_on=lte.' + localToday() + '&stage=not.in.(won,closed)'
+            : quoteFollowUp.value === 'scheduled' ? '&follow_up_on=not.is.null&stage=not.in.(won,closed)' : '');
+    const usingLeadTools = !isReviews && leadToolsAvailable;
     const path = isReviews
         ? reviewsPath + '?select=id,first_name,last_name,email,city,rating,review,status,submitted_at' + restriction
-        : quoteFields + ',stage,admin_notes,workflow_updated_at' + quoteRestriction;
+        : usingLeadTools
+            ? workflowFields + ',priority,follow_up_on,lead_source' + quoteRestriction + leadRestriction
+            : workflowFields + quoteRestriction;
     const defaultDirection = isReviews && filters.value === 'pending' ? 'asc' : 'desc';
     const direction = panel.sort.value === 'default' ? defaultDirection : panel.sort.value;
+    const followUpOrder = usingLeadTools && quoteFollowUp.value !== 'all' && panel.sort.value === 'default'
+        ? 'follow_up_on.asc,' : '';
     const columns = isReviews
         ? ['first_name', 'last_name', 'email', 'city', 'review']
         : ['first_name', 'last_name', 'email', 'phone', 'property_address', 'message'];
     const criteria = (isReviews ? '' : coverage) + submissionSearch(panel.keywords, columns);
-    const paging = `&order=submitted_at.${direction},id.${direction}&limit=${pageSize + 1}&offset=${panel.page * pageSize}`;
+    const paging = `&order=${followUpOrder}submitted_at.${direction},id.${direction}&limit=${pageSize + 1}&offset=${panel.page * pageSize}`;
     let records;
     try {
         records = await reviewsApi.request(path + criteria + paging, { token: activeToken });
@@ -128,6 +169,11 @@ async function loadQueue(panel, activeToken) {
             return;
         }
         if (error.code !== '42703' && error.code !== 'PGRST204') throw error;
+        if (usingLeadTools) {
+            leadToolsAvailable = false;
+            for (const select of [quotePriority, quoteFollowUp, quoteSource]) select.value = 'all';
+            return loadQueue(panel, activeToken);
+        }
         records = await reviewsApi.request(quoteFields + criteria + paging, { token: activeToken });
         if (token === activeToken) {
             quoteWorkflowAvailable = false;
@@ -143,10 +189,12 @@ async function loadQueue(panel, activeToken) {
     pagination.hidden = !panel.page && !panel.hasNext;
     panel.pageLabel.textContent = `Page ${panel.page + 1}`;
     list.replaceChildren(...records.slice(0, pageSize).map(isReviews ? reviewCard : quoteCard));
-    if (!isReviews && !quoteWorkflowAvailable) {
+    if (!isReviews && (!quoteWorkflowAvailable || !leadToolsAvailable)) {
         const notice = document.createElement('p');
         notice.className = 'admin-notice';
-        notice.textContent = 'Quote stages and notes will be available after the database upgrade.';
+        notice.textContent = !quoteWorkflowAvailable
+            ? 'Quote stages and notes will be available after the database upgrade.'
+            : 'Priority, follow-up dates, lead sources and adding leads will work after you run lead-tools.sql in Supabase.';
         list.prepend(notice);
     }
     if (!records.length) {
@@ -206,11 +254,34 @@ function quoteCard(quote) {
         badge.textContent = [...stages].find(option => option.value === quote.stage)?.textContent;
         titleRow.append(badge);
     }
+    const priorityBadge = document.createElement('span');
+    priorityBadge.className = 'admin-priority';
+    const followUpBadge = document.createElement('span');
+    followUpBadge.className = 'admin-followup';
+    const showLeadBadges = () => {
+        priorityBadge.hidden = !quote.priority;
+        if (quote.priority) {
+            priorityBadge.dataset.priority = quote.priority;
+            priorityBadge.textContent = priorityLabels[quote.priority];
+        }
+        const open = quote.stage !== 'won' && quote.stage !== 'closed';
+        followUpBadge.hidden = !quote.follow_up_on || !open;
+        if (quote.follow_up_on) {
+            const today = localToday();
+            followUpBadge.dataset.due = quote.follow_up_on < today ? 'overdue' : quote.follow_up_on === today ? 'today' : 'later';
+            followUpBadge.textContent = quote.follow_up_on < today ? `Overdue · was due ${readableDate(quote.follow_up_on)}`
+                : quote.follow_up_on === today ? 'Follow up today' : `Follow up ${readableDate(quote.follow_up_on)}`;
+        }
+    };
+    showLeadBadges();
+    titleRow.append(priorityBadge, followUpBadge);
     card.append(titleRow);
+    card.append(contactButtons(quote));
     const fields = document.createElement('dl');
     fields.className = 'admin-quote-details';
     const details = [
         ['Coverage', quote.coverage === 'Rental' ? 'Renters' : quote.coverage],
+        ['Lead source', quote.lead_source && quote.lead_source !== 'website' ? sourceLabels[quote.lead_source] : ''],
         ['Received', new Date(quote.submitted_at).toLocaleString()],
         ['Email', quote.email],
         ['Phone', quote.phone],
@@ -247,7 +318,7 @@ function quoteCard(quote) {
     const editor = document.createElement('details');
     editor.className = 'admin-quote-editor';
     const summary = document.createElement('summary');
-    summary.textContent = 'Stage and follow-up notes';
+    summary.textContent = quote.priority ? 'Stage, priority, follow-up and notes' : 'Stage and follow-up notes';
     const form = document.createElement('form');
     const stageLabel = document.createElement('label');
     stageLabel.textContent = 'Stage';
@@ -269,19 +340,22 @@ function quoteCard(quote) {
     const feedback = document.createElement('p');
     feedback.setAttribute('role', 'status');
     feedback.className = 'admin-save-feedback';
-    form.append(stageLabel, notesLabel, save, feedback);
+    form.append(stageLabel);
+    const leadFields = quote.priority ? leadEditorFields(quote) : null;
+    if (leadFields) form.append(...leadFields.nodes);
+    form.append(notesLabel, save, feedback);
     form.addEventListener('submit', async event => {
         event.preventDefault();
         if (save.disabled) return;
         const activeToken = token;
-        const changes = { stage: stage.value, admin_notes: notes.value.trim() };
+        const changes = { stage: stage.value, admin_notes: notes.value.trim(), ...(leadFields?.values() ?? {}) };
         setQueueBusy(true);
         stage.disabled = true;
         notes.disabled = true;
         feedback.textContent = 'Saving…';
         try {
             const updated = await reviewsApi.request(
-                `${quotesPath}?id=eq.${quote.id}&workflow_updated_at=eq.${encodeURIComponent(quote.workflow_updated_at)}&select=stage,admin_notes,workflow_updated_at`,
+                `${quotesPath}?id=eq.${quote.id}&workflow_updated_at=eq.${encodeURIComponent(quote.workflow_updated_at)}&select=stage,admin_notes,workflow_updated_at${leadFields ? ',priority,follow_up_on,lead_source' : ''}`,
                 { method: 'PATCH', token: activeToken, prefer: 'return=representation', body: changes }
             );
             if (token !== activeToken) return;
@@ -293,9 +367,14 @@ function quoteCard(quote) {
             notes.value = quote.admin_notes;
             badge.dataset.stage = quote.stage;
             badge.textContent = stage.selectedOptions[0].textContent;
+            showLeadBadges();
             feedback.textContent = 'Changes saved.';
             await loadMetrics(activeToken);
-            if (quoteFilter.value !== 'all' && quoteFilter.value !== quote.stage) {
+            void salesStats.load(activeToken, () => token === activeToken).catch(() => {});
+            if (quoteFilter.value !== 'all' && quoteFilter.value !== quote.stage
+                || quotePriority.value !== 'all' && quotePriority.value !== quote.priority
+                || quoteSource.value !== 'all' && quoteSource.value !== quote.lead_source
+                || quoteFollowUp.value !== 'all') {
                 await loadQueue(queues.quotes, activeToken);
                 if (token === activeToken) status.textContent = 'Quote moved to its new stage.';
             }
@@ -315,6 +394,71 @@ function quoteCard(quote) {
     editor.append(summary, form);
     card.append(editor);
     return card;
+}
+
+function contactButtons(quote) {
+    const row = document.createElement('div');
+    row.className = 'admin-contact-actions';
+    const phone = (quote.phone || '').replace(/[^\d+]/g, '');
+    const links = [];
+    if (phone.replace(/\D/g, '').length >= 7) {
+        links.push(['Call', 'tel:' + phone], ['Text', 'sms:' + phone]);
+    }
+    if (quote.email) {
+        const subject = `Your ${quote.coverage === 'Rental' ? 'renters' : quote.coverage.toLowerCase()} insurance quote`;
+        links.push(['Email', `mailto:${quote.email}?subject=${encodeURIComponent(subject)}`
+            + `&body=${encodeURIComponent(`Hi ${quote.first_name},\n\n`)}`]);
+    }
+    for (const [label, href] of links) {
+        const link = document.createElement('a');
+        link.className = 'btn secondary';
+        link.href = href;
+        link.textContent = label;
+        link.setAttribute('aria-label', `${label} ${quote.first_name} ${quote.last_name}`);
+        row.append(link);
+    }
+    if (!links.length) row.hidden = true;
+    return row;
+}
+
+function leadEditorFields(quote) {
+    const priorityLabel = document.createElement('label');
+    priorityLabel.textContent = 'Priority';
+    const priority = document.createElement('select');
+    for (const [value, label] of Object.entries(priorityLabels)) priority.append(new Option(label, value));
+    priority.value = quote.priority;
+    priorityLabel.append(priority);
+
+    const sourceLabel = document.createElement('label');
+    sourceLabel.textContent = 'Lead source';
+    const source = document.createElement('select');
+    for (const [value, label] of Object.entries(sourceLabels)) source.append(new Option(label, value));
+    source.value = quote.lead_source;
+    sourceLabel.append(source);
+
+    const dateLabel = document.createElement('label');
+    dateLabel.textContent = 'Follow-up date';
+    const date = document.createElement('input');
+    date.type = 'date';
+    date.value = quote.follow_up_on || '';
+    dateLabel.append(date);
+    const shortcuts = document.createElement('div');
+    shortcuts.className = 'admin-date-shortcuts';
+    for (const [label, days] of [['Tomorrow', 1], ['In 3 days', 3], ['Next week', 7], ['Clear', null]]) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'btn secondary';
+        button.textContent = label;
+        button.addEventListener('click', () => { date.value = days === null ? '' : localToday(days); });
+        shortcuts.append(button);
+    }
+    const row = document.createElement('div');
+    row.className = 'admin-lead-fields';
+    row.append(priorityLabel, sourceLabel, dateLabel);
+    return {
+        nodes: [row, shortcuts],
+        values: () => ({ priority: priority.value, lead_source: source.value, follow_up_on: date.value || null })
+    };
 }
 
 async function deleteQuote(quote, card) {
@@ -338,7 +482,8 @@ async function deleteQuote(quote, card) {
         card.remove();
         status.textContent = 'Quote request deleted.';
         try {
-            await Promise.all([loadQueue(queues.quotes, activeToken), loadMetrics(activeToken)]);
+            await Promise.all([loadQueue(queues.quotes, activeToken), loadMetrics(activeToken),
+                salesStats.load(activeToken, () => token === activeToken)]);
         } catch (error) {
             if (token === activeToken) showError(error, 'Quote deleted. Use Refresh all to reload the quote list.');
         }
@@ -362,6 +507,7 @@ function setQueueBusy(busy) {
     analyticsDashboard.days.disabled = busy;
     quoteFilter.disabled = busy || !quoteWorkflowAvailable;
     quoteCoverage.disabled = busy;
+    for (const select of [quotePriority, quoteFollowUp, quoteSource]) select.disabled = busy || !leadToolsAvailable;
     for (const panel of Object.values(queues)) {
         panel.sort.disabled = busy;
         panel.search.disabled = busy;
@@ -438,8 +584,8 @@ async function refreshDashboard(section) {
     const activeToken = token;
     if (!activeToken) return;
     setQueueBusy(true);
-    const panels = section && section !== 'analytics' ? [queues[section]] : Object.values(queues);
-    const tasks = section === 'analytics' ? [] : panels.map(async panel => {
+    const panels = !section ? Object.values(queues) : queues[section] ? [queues[section]] : [];
+    const tasks = panels.map(async panel => {
         try {
             await loadQueue(panel, activeToken);
         } catch (error) {
@@ -449,7 +595,12 @@ async function refreshDashboard(section) {
             panel.pagination.hidden = true;
         }
     });
-    if (!section) tasks.push(loadMetrics(activeToken));
+    if (!section) {
+        tasks.push(loadMetrics(activeToken));
+        tasks.push(salesStats.load(activeToken, () => token === activeToken));
+        tasks.push(blogAdmin.load(activeToken, () => token === activeToken));
+    }
+    if (section === 'stats') tasks.push(salesStats.load(activeToken, () => token === activeToken));
     if (!section || section === 'analytics') {
         tasks.push(analyticsDashboard.load(activeToken, () => token === activeToken));
     }
@@ -464,10 +615,12 @@ async function refreshDashboard(section) {
 
 refresh.addEventListener('click', () => refreshDashboard());
 analyticsDashboard.days.addEventListener('change', () => refreshDashboard('analytics'));
-quoteCoverage.addEventListener('change', () => {
-    queues.quotes.page = 0;
-    refreshDashboard('quotes');
-});
+for (const select of [quoteCoverage, quotePriority, quoteFollowUp, quoteSource]) {
+    select.addEventListener('change', () => {
+        queues.quotes.page = 0;
+        refreshDashboard('quotes');
+    });
+}
 for (const panel of Object.values(queues)) {
     const applyFilters = () => {
         panel.page = 0;
