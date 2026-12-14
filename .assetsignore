@@ -1,0 +1,6 @@
+tools/
+drafts/
+supabase/
+*.md
+.gitignore
+.assetsignore
