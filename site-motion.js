@@ -23,13 +23,18 @@
     function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
 
     // 1. Scroll reveals, staggered in reading order.
-    var targets = [];
-    GROUPS.forEach(function (group) {
-        document.querySelectorAll(group[0]).forEach(function (el) {
-            if (group[1] && el.matches(group[1])) return;
-            if (targets.indexOf(el) === -1) targets.push(el);
+    function collect(scope, into) {
+        GROUPS.forEach(function (group) {
+            var found = Array.prototype.slice.call(scope.querySelectorAll(group[0]));
+            if (scope !== document && scope.matches(group[0])) found.unshift(scope);
+            found.forEach(function (el) {
+                if (group[1] && el.matches(group[1])) return;
+                if (into.indexOf(el) === -1) into.push(el);
+            });
         });
-    });
+        return into;
+    }
+    var targets = collect(document, []);
 
     function reveal(list) {
         list.sort(function (a, b) {
@@ -64,6 +69,23 @@
             if (batch.length) reveal(batch);
         });
     }
+    // Content added after load (database reviews, loaded guides) gets the same reveal.
+    if (window.MutationObserver && document.querySelector('main')) {
+        var added = new MutationObserver(function (records) {
+            records.forEach(function (rec) {
+                rec.addedNodes.forEach(function (node) {
+                    if (node.nodeType !== 1 || node.classList.contains('m-in')) return;
+                    collect(node, []).forEach(function (el) {
+                        if (pending.indexOf(el) === -1 && !el.classList.contains('m-in')) pending.push(el);
+                    });
+                });
+            });
+            checkReveals();
+        });
+        added.observe(document.querySelector('main'), { childList: true, subtree: true });
+    }
+    // Elements that were hidden at load (e.g. [hidden] lists) are rechecked once shown.
+    setTimeout(checkReveals, 1500);
     window.addEventListener('scroll', checkReveals, { passive: true });
     window.addEventListener('resize', checkReveals);
     window.addEventListener('load', checkReveals);
