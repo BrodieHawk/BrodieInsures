@@ -1,0 +1,53 @@
+[
+  {
+    "slug": "state-farm-allstate-reopening-california-homeowners",
+    "title": "State Farm and Allstate want back in. What it means for your home insurance",
+    "short_title": "Are State Farm and Allstate back?",
+    "category": "Market update",
+    "date": "2026-12-14",
+    "image": "assets/blog-home-coverage.jpg",
+    "image_alt": "Craftsman-style home with a landscaped front yard",
+    "sources": [
+      "https://www.insurance.ca.gov/0400-news/0102-alerts/2026/Major-California-home-insurers-move-to-r.cfm",
+      "https://www.sfchronicle.com/california/article/state-farm-home-insurance-22435218.php",
+      "https://www.kqed.org/news/12094860/california-fair-plan-announces-29-1-rate-hike-for-homeowners-this-fall",
+      "https://insurancenewsnet.com/oarticle/more-options-for-homeowners-coverage-on-multiple-fronts-according-to-new-california-insurance-department-data",
+      "https://wildfireprepared.org/wildfire-prepared-home-overview"
+    ],
+    "topic": "State Farm and Allstate reopening filings, FAIR Plan rate increase",
+    "card_summary": "Two of the biggest names in California home insurance have asked to start writing new policies again. Here's where things stand and what to do now."
+  },
+  {
+    "slug": "california-home-insurance-before-closing",
+    "title": "How to shop for California homeowners insurance before closing",
+    "short_title": "What insurance do I need before closing?",
+    "category": "Homeowners insurance",
+    "date": "2026-11-28",
+    "image": "assets/blog-homebuyer.jpg",
+    "image_alt": "House in a Los Angeles neighborhood",
+    "sources": [],
+    "topic": "homebuyer checklist"
+  },
+  {
+    "slug": "california-home-insurance-fair-plan-alternatives",
+    "title": "Can I get California homeowners insurance without the FAIR Plan?",
+    "short_title": "Can I get coverage outside the FAIR Plan?",
+    "category": "Homeowners insurance",
+    "date": "2026-11-28",
+    "image": "assets/blog-home-coverage.jpg",
+    "image_alt": "Single-family home with a front yard",
+    "sources": [],
+    "topic": "FAIR Plan alternatives"
+  },
+  {
+    "slug": "why-california-auto-insurance-is-expensive",
+    "title": "Why is California auto insurance so expensive?",
+    "short_title": "Why did my auto premium go up?",
+    "category": "Auto insurance",
+    "date": "2026-11-28",
+    "image": "assets/france-auto-overlook.jpg",
+    "image_alt": "Cars parked at a coastal overlook",
+    "sources": [],
+    "topic": "auto rate increases"
+  }
+]

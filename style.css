@@ -2172,3 +2172,24 @@ a:focus-visible, button:focus-visible {
         justify-self: start;
     }
 }
+
+/* Blog sources and disclaimer (added for automated posts) */
+.blog-sources {
+    margin-top: 2.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--border);
+    font-size: 0.9rem;
+}
+
+.blog-sources h2 {
+    font-size: 1.2rem;
+}
+
+.blog-sources ul {
+    padding-inline-start: 1.1rem;
+}
+
+.blog-disclaimer {
+    color: var(--muted);
+    font-size: 0.82rem;
+}
