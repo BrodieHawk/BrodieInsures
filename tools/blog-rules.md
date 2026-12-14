@@ -1,6 +1,6 @@
 # BrodieInsures automated blog: rules for every run
 
-Every other day, a scheduled task publishes one post to brodieinsures.com. These rules
+Every day at about 9am Pacific, a scheduled task publishes one post to brodieinsures.com. These rules
 apply to every run. The posts go out under Brodie Williams' name and California
 insurance license #4523741, so getting facts right comes before publishing on time.
 
@@ -26,6 +26,18 @@ recently among the last four posts:
    what underwriters look at.
 
 Every post, whatever the topic, must tie back to homeowners or drivers in the five cities.
+
+## Daily format: market news + Q&A
+Each post has two parts:
+1. **Current market news** (top of the post): the most important California insurance
+   development from the last 7 days that fits the rotation topic (widen to 30 days if needed),
+   explained in plain words with what it means for local homeowners or drivers.
+2. **Q&A** (end of the post, before the call to action): an `<h2 id="questions-...">` section titled
+   like "Questions homeowners are asking", with 3 to 5 questions as `<h3>` and a short answer
+   (2-4 sentences) under each. Use real questions people search or ask agents about this topic.
+   Answers follow the same accuracy rules: sourced or general and hedged, never promises.
+If nothing genuinely new happened, skip the news part and say so in one line, then write the
+practical guide plus the Q&A. Never invent news to fill a daily slot.
 
 ## Finding news
 - Look for developments from the last 30 days first. Good sources: insurance.ca.gov
