@@ -1,0 +1,47 @@
+# Applies blog changes requested from the admin panel (supabase/functions/blog-admin).
+name: blog-admin
+
+on:
+  repository_dispatch:
+    types: [blog-admin]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: blog-admin
+  cancel-in-progress: false
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # seo_head.py reads file dates from git history
+
+      - name: Apply the change
+        env:
+          BLOG_ACTION: ${{ github.event.client_payload.action }}
+          BLOG_SLUG: ${{ github.event.client_payload.slug }}
+          BLOG_TITLE: ${{ github.event.client_payload.title }}
+          BLOG_SUMMARY: ${{ github.event.client_payload.summary }}
+        run: |
+          case "$BLOG_ACTION" in unpublish|restore|edit) ;; *) echo "Unknown action"; exit 1 ;; esac
+          python3 tools/manage_post.py "$BLOG_ACTION" "$BLOG_SLUG" --title "$BLOG_TITLE" --summary "$BLOG_SUMMARY"
+
+      - name: Publish
+        env:
+          BLOG_ACTION: ${{ github.event.client_payload.action }}
+          BLOG_SLUG: ${{ github.event.client_payload.slug }}
+        run: |
+          git config user.name "BrodieInsures admin"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet && { echo "No changes"; exit 0; }
+          git commit -m "Blog admin: $BLOG_ACTION $BLOG_SLUG"
+          for attempt in 1 2 3; do
+            git pull --rebase origin "${GITHUB_REF_NAME:-main}" && git push origin HEAD && exit 0
+            sleep 5
+          done
+          exit 1

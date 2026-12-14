@@ -4,3 +4,4 @@ supabase/
 *.md
 .gitignore
 .assetsignore
+.github/

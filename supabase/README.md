@@ -43,3 +43,22 @@ Run [quote-deletion.sql](quote-deletion.sql) once in the same SQL Editor to enab
 4. Sign in to the local admin dashboard and scroll to **Website traffic**. Compare the 30-day figures with the same completed date range in Google Analytics, and try the 7- and 90-day filters.
 
 The current [index.ts](functions/website-analytics/index.ts) requests California city, country, and event reports alongside the core traffic metrics. The dashboard also accepts these reports from the previous deployment.
+
+## Lead tools: priority, follow-ups, lead sources and adding leads
+
+Run [lead-tools.sql](lead-tools.sql) once in the SQL Editor, after `quote-deletion.sql`. It adds:
+
+- **Priority** (Hot, Warm, Cold) and a **follow-up date** on every quote request, with filters for both and a "Follow-ups due" total.
+- **Lead source** (Website, Referral, Phone call, Walk-in, Paid ads, Social media, Other).
+- **Add a lead** in Quote Requests for referrals and phone calls. Leads you add yourself don't send the notification email, and they can be saved without an email address. Website requests still require one.
+
+The Call, Text and Email buttons, **Export to spreadsheet**, and **Sales stats** work without this update. Until it runs, the dashboard shows a reminder and hides the new filters' results.
+
+## Blog post manager
+
+The **Blog posts** section lists every post and can change a post's headline and summary, unpublish it, or publish it again. Changes are made by a GitHub Action ([blog-admin.yml](../.github/workflows/blog-admin.yml) running [manage_post.py](../tools/manage_post.py)), which commits to `main`, so they go live with the next Cloudflare deploy, usually within 2–3 minutes. Unpublished posts move to `drafts/unpublished/`, so nothing is deleted.
+
+1. In GitHub, open **Settings → Developer settings → Personal access tokens → Fine-grained tokens** and create a token with access to **only** `BrodieHawk/BrodieInsures`. Give it **Contents: Read and write** and **Actions: Read**. [GitHub fine-grained tokens](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens)
+2. In Supabase, open **Edge Functions → Secrets** and add it as `GITHUB_TOKEN`. Keep the token out of chat and the repo.
+3. Open **Edge Functions → Deploy a new function → Via Editor**, name it `blog-admin`, paste [index.ts](functions/blog-admin/index.ts), and deploy. As with `website-analytics`, turn off the legacy gateway JWT check in its Details tab. The function checks that the caller is a dashboard admin before it touches GitHub.
+4. Sign in to the dashboard, open **Blog posts**, and change one summary. Within a few minutes the change appears on the blog page and as a "Blog admin" commit on GitHub. To edit a full article, use **Edit full article on GitHub**.

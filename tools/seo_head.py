@@ -4,6 +4,7 @@ Run from the repo root:  python3 tools/seo_head.py
 Safe to run again: it replaces its own block (between the SEO markers) each time.
 New blog posts are handled by tools/new_post.py, which calls this module.
 """
+import html as html_lib
 import json
 import re
 import subprocess
@@ -138,6 +139,14 @@ def git_date(path, first=False):
     return out[-1] if first else out[0]
 
 
+def plain(text):
+    """Undo any escaping already in the page so esc() escapes exactly once."""
+    previous = None
+    while previous != text:
+        previous, text = text, html_lib.unescape(text)
+    return text
+
+
 def is_post(html):
     return 'class="blog-article"' in html
 
@@ -149,9 +158,9 @@ def post_info(name, html):
     cover = re.search(r'<img class="blog-cover" src="([^"]+)"', html)
     published = re.search(r'<meta name="article:published" content="([\d-]+)"', html)
     return {
-        "title": re.search(r"<title>(.*?)</title>", html, re.S).group(1).strip(),
-        "headline": headline,
-        "description": desc.group(1).strip() if desc else "",
+        "title": plain(re.search(r"<title>(.*?)</title>", html, re.S).group(1).strip()),
+        "headline": plain(headline),
+        "description": plain(desc.group(1).strip()) if desc else "",
         "image": cover.group(1) if cover else DEFAULT_IMAGE,
         "published": published.group(1) if published else git_date(name, first=True),
     }
@@ -186,7 +195,7 @@ def build_block(name, html):
         if not title:
             t = re.search(r"<title>(.*?)</title>", html, re.S)
             d = re.search(r'<meta name="description" content="(.*?)"', html, re.S)
-            title, desc = (t.group(1).strip() if t else name), (d.group(1).strip() if d else "")
+            title, desc = (plain(t.group(1).strip()) if t else name), (plain(d.group(1).strip()) if d else "")
         image, og_type = DEFAULT_IMAGE, "website"
         if name == "index.html":
             graphs += [AGENCY, WEBSITE]
