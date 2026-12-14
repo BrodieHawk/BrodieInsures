@@ -1,0 +1,116 @@
+/* Animated homepage hero.
+   Only active when <html> has .js-hero (added in the page head unless the
+   visitor prefers reduced motion or has data saver on). Without it, the
+   hero looks exactly like the original. */
+
+.hero-photo,
+.hero-shade,
+.hero-night,
+.hero-canvas {
+    display: none;
+}
+
+.js-hero .landing-page .hero {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    background: #2e2115;
+}
+
+.js-hero .hero-photo,
+.js-hero .hero-shade,
+.js-hero .hero-night,
+.js-hero .hero-canvas {
+    display: block;
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.js-hero .hero-photo {
+    z-index: 0;
+    background: var(--landing-photo) center 48% / cover;
+    transform-origin: 62% 46%;
+    transform: scale(1.04);
+    will-change: transform;
+}
+
+.js-hero .hero-shade {
+    z-index: 1;
+    background: linear-gradient(90deg, rgb(46 33 21 / 96%), rgb(46 33 21 / 80%) 49%,
+            rgb(46 33 21 / 36%) 74%, rgb(46 33 21 / 6%));
+}
+
+/* Dusk tint. Fades out on its own; the script takes over once it loads. */
+.js-hero .hero-night {
+    z-index: 1;
+    background: rgb(14 12 24);
+    opacity: 0;
+    animation: hero-dusk 2300ms cubic-bezier(.65, 0, .35, 1) 1100ms backwards;
+}
+
+.js-hero .hero-live .hero-night {
+    animation: none;
+}
+
+.js-hero .hero-canvas {
+    z-index: 2;
+    mix-blend-mode: screen;
+    width: 100%;
+    height: 100%;
+}
+
+.js-hero .landing-page .hero .wrap {
+    position: relative;
+    z-index: 3;
+    will-change: transform, opacity;
+}
+
+@media (max-width: 760px) {
+    .js-hero .hero-shade {
+        background: linear-gradient(110deg, rgb(36 33 23 / 92%), rgb(38 34 23 / 74%));
+    }
+}
+
+/* Headline reveal: each line rises out of a mask, then the gold rule draws. */
+.js-hero .hero-copy .eyebrow,
+.js-hero .hero-copy p,
+.js-hero .hero-copy .actions {
+    animation: hero-fade-up 900ms cubic-bezier(.2, .7, .2, 1) both;
+}
+
+.js-hero .hero-copy .eyebrow { animation-delay: 150ms; }
+.js-hero .hero-copy p { animation-delay: 1150ms; }
+.js-hero .hero-copy .actions { animation-delay: 1350ms; }
+
+.js-hero .hero-copy .hero-line {
+    animation: hero-line-rise 1100ms cubic-bezier(.16, .84, .24, 1) both;
+}
+
+.js-hero .hero-copy .hero-line:first-child { animation-delay: 300ms; }
+.js-hero .hero-copy .hero-line + .hero-line { animation-delay: 480ms; }
+
+.js-hero .hero-copy h1::after {
+    transform-origin: left center;
+    animation: hero-rule 900ms cubic-bezier(.65, 0, .35, 1) 900ms both;
+}
+
+@keyframes hero-dusk {
+    from { opacity: .68; }
+    to { opacity: 0; }
+}
+
+@keyframes hero-fade-up {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: none; }
+}
+
+@keyframes hero-line-rise {
+    from { clip-path: inset(0 0 100% 0); transform: translateY(0.45em); }
+    to { clip-path: inset(-20% -5% -30% -5%); transform: none; }
+}
+
+@keyframes hero-rule {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+}

@@ -21,6 +21,15 @@
     <meta name="description" content="Compare California home, auto, renters, umbrella, and business insurance with Brodie Williams, an agent with Placer West Insurance Services. Request a free quote.">
     <link rel="icon" href="assets/brodie-favicon.png" type="image/png" sizes="96x96">
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="hero-motion.css">
+    <script>
+        (function (d) {
+            var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+            var saveData = navigator.connection && navigator.connection.saveData;
+            if (!calm && !saveData) d.documentElement.classList.add('js-hero');
+        })(document);
+    </script>
+    <script src="hero-motion.js" defer></script>
     <script src="site.js" defer></script>
     <script src="coverage-slides.js" defer></script>
 </head>
@@ -45,10 +54,14 @@
     </header>
     <main class="landing-page">
         <section class="hero" aria-labelledby="welcome-heading">
+            <div class="hero-photo" aria-hidden="true"></div>
+            <div class="hero-shade" aria-hidden="true"></div>
+            <div class="hero-night" aria-hidden="true"></div>
+            <canvas class="hero-canvas" aria-hidden="true"></canvas>
             <div class="wrap">
                 <div class="hero-copy">
                     <div class="eyebrow">Brodie Williams · California Insurance Agent</div>
-                    <h1 id="welcome-heading">Compare insurance <span class="blue">with a local agent.</span></h1>
+                    <h1 id="welcome-heading"><span class="hero-line">Compare insurance</span> <span class="blue hero-line">with a local agent.</span></h1>
                     <p>Tell me what you need to insure. I’ll personally review your request, help you compare your
                         options, and explain what each policy covers.</p>
                     <div class="actions">
