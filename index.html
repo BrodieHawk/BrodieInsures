@@ -21,6 +21,17 @@
     <meta name="description" content="Compare California home, auto, renters, umbrella, and business insurance with Brodie Williams, an agent with Placer West Insurance Services. Request a free quote.">
     <link rel="icon" href="assets/brodie-favicon.png" type="image/png" sizes="96x96">
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="site-motion.css">
+    <script>
+        (function (d) {
+            if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            d.documentElement.classList.add('js-motion');
+            setTimeout(function () {
+                if (!window.siteMotionReady) d.documentElement.classList.add('motion-off');
+            }, 3000);
+        })(document);
+    </script>
+    <script src="site-motion.js" defer></script>
     <link rel="stylesheet" href="hero-motion.css">
     <script>
         (function (d) {

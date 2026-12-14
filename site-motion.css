@@ -1,0 +1,173 @@
+/* Sitewide motion. Active only when <html> has .js-motion, which the page
+   head adds unless the visitor prefers reduced motion. If site-motion.js
+   fails to load, the head adds .motion-off after 3s and everything shows. */
+
+/* Scroll reveals. Keep these selector lists in sync with GROUPS and SKIP in
+   site-motion.js. */
+html.js-motion:not(.motion-off) :is(main h1, main h2):not(.hero *, .coverage-viewer *, form *, .panel *, .card *, blockquote *, .guide-callout *, .blog-post-card, .blog-post-card *, .blog-photo-stack, .blog-photo-stack *) {
+    transition:
+        clip-path 1s cubic-bezier(.16, .84, .24, 1) var(--m-d, 0s),
+        transform 1s cubic-bezier(.16, .84, .24, 1) var(--m-d, 0s);
+}
+
+html.js-motion:not(.motion-off) :is(main h1, main h2):not(.hero *, .coverage-viewer *, form *, .panel *, .card *, blockquote *, .guide-callout *, .blog-post-card, .blog-post-card *, .blog-photo-stack, .blog-photo-stack *):not(.m-in) {
+    clip-path: inset(0 0 100% 0);
+    transform: translateY(0.45em);
+}
+
+html.js-motion:not(.motion-off) :is(main p, main li, main .eyebrow, main .actions, main .about-breadcrumb, main figure, main blockquote, main .guide-callout, main table, main .blog-read, main hr):not(.hero *, .coverage-viewer *, form *, .panel *, .card *, blockquote *, .guide-callout *, .blog-post-card, .blog-post-card *, .blog-photo-stack, .blog-photo-stack *),
+html.js-motion:not(.motion-off) :is(main .card, main .panel, main .contact-topic-grid > *, main .contact-methods > *, main .blog-guide-link, .strip span):not(.hero *, .coverage-viewer *, form *, .blog-post-card, .blog-post-card *, .blog-photo-stack, .blog-photo-stack *) {
+    transition:
+        opacity .8s cubic-bezier(.2, .7, .2, 1) var(--m-d, 0s),
+        transform .8s cubic-bezier(.2, .7, .2, 1) var(--m-d, 0s),
+        translate .45s cubic-bezier(.2, .7, .2, 1),
+        border-color .2s, background-color .2s;
+}
+
+html.js-motion:not(.motion-off) :is(main p, main li, main .eyebrow, main .actions, main .about-breadcrumb, main figure, main blockquote, main .guide-callout, main table, main .blog-read, main hr):not(.hero *, .coverage-viewer *, form *, .panel *, .card *, blockquote *, .guide-callout *, .blog-post-card, .blog-post-card *, .blog-photo-stack, .blog-photo-stack *):not(.m-in) {
+    opacity: 0;
+    transform: translateY(16px);
+}
+
+html.js-motion:not(.motion-off) :is(main .card, main .panel, main .contact-topic-grid > *, main .contact-methods > *, main .blog-guide-link, .strip span):not(.hero *, .coverage-viewer *, form *, .blog-post-card, .blog-post-card *, .blog-photo-stack, .blog-photo-stack *):not(.m-in) {
+    opacity: 0;
+    transform: translateY(28px) scale(.98);
+}
+
+/* Portraits wipe up into view. */
+html.js-motion:not(.motion-off) :is(main .hero-portrait, main .profile-portrait, main .contact-portrait) {
+    transition: clip-path 1.3s cubic-bezier(.7, 0, .2, 1) var(--m-d, 0s), opacity .6s ease var(--m-d, 0s);
+    clip-path: inset(-60px);
+}
+
+html.js-motion:not(.motion-off) :is(main .hero-portrait, main .profile-portrait, main .contact-portrait):not(.m-in) {
+    clip-path: inset(100% -60px -60px -60px);
+    opacity: .4;
+}
+
+/* Coverage cards: the icon draws itself, and a warm glow follows the pointer. */
+.js-motion .card {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+}
+
+.js-motion .card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgb(239 197 138 / 45%), transparent 70%);
+    opacity: 0;
+    transition: opacity .35s ease;
+    pointer-events: none;
+}
+
+.js-motion .card:is(:hover, :focus-visible)::before {
+    opacity: 1;
+}
+
+.js-motion .card.m-in:is(:hover, :focus-visible) {
+    translate: 0 -4px;
+}
+
+html.js-motion:not(.motion-off) .card.m-in:not(.m-drawn) svg path[pathLength] {
+    animation: m-draw 1.4s cubic-bezier(.65, 0, .35, 1) calc(var(--m-d, 0s) + .35s) both;
+}
+
+.js-motion .card.m-drawn:is(:hover, :focus-visible) svg path[pathLength] {
+    animation: m-redraw 1s cubic-bezier(.65, 0, .35, 1);
+}
+
+@keyframes m-draw {
+    from { stroke-dasharray: 1; stroke-dashoffset: 1; }
+    to { stroke-dasharray: 1; stroke-dashoffset: 0; }
+}
+
+@keyframes m-redraw {
+    from { stroke-dasharray: 1; stroke-dashoffset: 1; }
+    to { stroke-dasharray: 1; stroke-dashoffset: 0; }
+}
+
+/* Buttons: a gold shine sweeps across on hover. */
+.js-motion .btn {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+}
+
+.js-motion .btn::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(105deg, transparent 30%, rgb(255 232 190 / 42%) 50%, transparent 70%);
+    transform: translateX(-120%);
+    pointer-events: none;
+}
+
+.js-motion .btn:is(:hover, :focus-visible)::after,
+.js-motion .btn.m-shine::after {
+    transform: translateX(120%);
+    transition: transform .75s cubic-bezier(.4, 0, .2, 1);
+}
+
+/* Fireflies in dark panels such as "Let's talk". */
+.js-motion .has-fireflies {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+}
+
+.js-motion .has-fireflies > :not(.fireflies) {
+    position: relative;
+    z-index: 1;
+}
+
+.fireflies {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    mix-blend-mode: screen;
+}
+
+/* Reading progress on guides and blog posts. */
+.read-progress {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 1000;
+    height: 3px;
+    background: linear-gradient(90deg, #c8955a, #efc58a);
+    transform: scaleX(0);
+    transform-origin: left center;
+    pointer-events: none;
+}
+
+/* Pages fade into each other when you click between them (supported browsers). */
+@media (prefers-reduced-motion: no-preference) {
+    @view-transition {
+        navigation: auto;
+    }
+
+    body > header {
+        view-transition-name: site-header;
+    }
+
+    ::view-transition-old(root) {
+        animation: m-page-out .22s ease both;
+    }
+
+    ::view-transition-new(root) {
+        animation: m-page-in .45s cubic-bezier(.2, .7, .2, 1) both;
+    }
+}
+
+@keyframes m-page-out {
+    to { opacity: 0; }
+}
+
+@keyframes m-page-in {
+    from { opacity: 0; transform: translateY(10px); }
+}
