@@ -63,19 +63,19 @@ PAGES = {
     "about.html": ("About Brodie Williams, Granite Bay Insurance Agent | BrodieInsures",
                    "Meet Brodie Williams, a Granite Bay-based insurance agent with Placer West Insurance Services "
                    "who helps local homeowners and drivers compare coverage."),
-    "home.html": ("Homeowners Insurance in Granite Bay, Roseville & Folsom | BrodieInsures",
+    "home.html": ("Home Insurance in Granite Bay, Roseville & Folsom | BrodieInsures",
                   "Compare homeowners insurance in Granite Bay, Roseville, Folsom and across California with a "
                   "local agent, including options outside the FAIR Plan."),
     "auto.html": ("Auto Insurance in Granite Bay & Roseville, CA | BrodieInsures",
                   "Compare California auto insurance with a local Granite Bay agent. Get help with limits, "
                   "deductibles and bundling your car with your home policy."),
-    "rental.html": ("Renters Insurance in California | BrodieInsures",
+    "rental.html": ("Renters Insurance in Granite Bay & Roseville, CA | BrodieInsures",
                     "Renters insurance for your belongings and liability. Compare options with a Granite Bay agent "
-                    "and see whether bundling with auto saves you money."),
-    "umbrella.html": ("Umbrella Insurance in California | BrodieInsures",
+                    "and ask whether bundling with auto makes sense for you."),
+    "umbrella.html": ("Umbrella Insurance in Granite Bay & Roseville, CA | BrodieInsures",
                       "Umbrella insurance adds liability protection above your home and auto policies. Compare "
                       "limits with a local agent in Granite Bay, CA."),
-    "business.html": ("Business Insurance in California | BrodieInsures",
+    "business.html": ("Business Insurance in Granite Bay & Roseville | BrodieInsures",
                       "Compare business insurance in California with a Granite Bay agent who reviews your "
                       "operations, contracts and required limits with you."),
     "coverage.html": ("Personal and Business Insurance in California | BrodieInsures",
@@ -84,7 +84,7 @@ PAGES = {
     "contact.html": ("Contact Brodie Williams | Insurance Agent in Granite Bay, CA",
                      "Call, text or email Brodie Williams, an insurance agent in Granite Bay, CA, about home, auto, "
                      "renters, umbrella or business coverage."),
-    "quote.html": ("Get a Free Insurance Quote | BrodieInsures",
+    "quote.html": ("Free Home & Auto Insurance Quote, Granite Bay CA | BrodieInsures",
                    "Request a free home, auto, renters, umbrella or business insurance quote from Brodie Williams, "
                    "a local agent based in Granite Bay, CA."),
     "testimonials.html": ("Client Reviews | BrodieInsures",
