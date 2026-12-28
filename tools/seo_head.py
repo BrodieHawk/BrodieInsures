@@ -60,7 +60,7 @@ PAGES = {
     "index.html": ("Insurance Agent in Granite Bay & Roseville, CA | BrodieInsures",
                    "Brodie Williams is an insurance agent in Granite Bay helping families in Roseville, Rocklin, "
                    "Folsom and El Dorado Hills compare home and auto insurance."),
-    "about.html": ("About Brodie Williams, Granite Bay Insurance Agent | BrodieInsures",
+    "about.html": ("About Brodie Williams of Placer West Insurance | BrodieInsures",
                    "Meet Brodie Williams, a Granite Bay-based insurance agent with Placer West Insurance Services "
                    "who helps local homeowners and drivers compare coverage."),
     "home.html": ("Home Insurance in Granite Bay, Roseville & Folsom | BrodieInsures",
@@ -87,13 +87,13 @@ PAGES = {
     "quote.html": ("Free Home & Auto Insurance Quote, Granite Bay CA | BrodieInsures",
                    "Request a free home, auto, renters, umbrella or business insurance quote from Brodie Williams, "
                    "a local agent based in Granite Bay, CA."),
-    "testimonials.html": ("Client Reviews | BrodieInsures",
-                          "Read what clients say about working with Brodie Williams, a Granite Bay insurance agent, "
-                          "and share your own experience."),
+    "testimonials.html": ("Client Reviews of Brodie Williams, Granite Bay | BrodieInsures",
+                          "Read reviews from clients who worked with Brodie Williams, a Granite Bay insurance agent, "
+                          "on home and auto coverage, and share your own experience."),
     "resources.html": ("Insurance Carriers | BrodieInsures",
                        "Insurance carriers and partners available through Brodie Williams and Placer West Insurance "
                        "Services, including Mercury, Travelers and Progressive."),
-    "blog.html": ("California Insurance Blog | BrodieInsures",
+    "blog.html": ("California Home and Auto Insurance Blog | BrodieInsures",
                   "Insurance news and practical guides for California homeowners and drivers from Brodie Williams, "
                   "a Granite Bay insurance agent."),
     "privacy.html": ("Privacy Policy | BrodieInsures",
@@ -202,6 +202,13 @@ def build_block(name, html):
         if name == "about.html":
             graphs.append({"@context": "https://schema.org", "@type": "AboutPage", "url": url,
                            "name": title, "mainEntity": {k: v for k, v in PERSON.items() if k != "@context"}})
+        if name == "contact.html":
+            graphs.append({"@context": "https://schema.org", "@type": "ContactPage", "url": url,
+                           "name": title, "mainEntity": {"@id": AGENCY_ID}})
+        if name == "blog.html":
+            graphs.append({"@context": "https://schema.org", "@type": "CollectionPage", "url": url,
+                           "name": title, "description": desc, "publisher": {"@id": AGENCY_ID},
+                           "isPartOf": {"@id": SITE + "/#website"}, "inLanguage": "en-US"})
         if name in SERVICES:
             graphs.append({
                 "@context": "https://schema.org",
